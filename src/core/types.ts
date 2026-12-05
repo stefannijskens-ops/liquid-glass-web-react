@@ -49,6 +49,13 @@ export interface LiquidGlassOptions {
 
   /** Resolution of the generated displacement map (power of two). */
   quality: number;
+
+  /**
+   * Extra room (px) around the filtered element that the filter may paint in (PFU-fork).
+   * 0 = the filter region is exactly the element's box, which clips its box-shadow.
+   * Pixels outside the lens are the untouched original, so a margin only keeps shadows visible.
+   */
+  margin: number;
 }
 
 export const DEFAULT_OPTIONS: LiquidGlassOptions = {
@@ -70,6 +77,7 @@ export const DEFAULT_OPTIONS: LiquidGlassOptions = {
   specular: 1,
   specularAngle: 45,
   quality: 512,
+  margin: 0,
 };
 
 /** Parameters of the raw displacement-map computation, all in lens space. */

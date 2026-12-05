@@ -379,9 +379,18 @@ export class LiquidGlassEngine {
     // userSpaceOnUse works in px; objectBoundingBox in fractions of the box.
     const sx = IS_IOS ? 1 : 1 / W;
     const sy = IS_IOS ? 1 : 1 / H;
+    // PFU-fork: filter region = the box plus `margin` on every side, so box-shadows are not clipped.
+    const m = Math.max(0, o.margin || 0);
     if (IS_IOS) {
-      this.filterEl.setAttribute("width", String(W));
-      this.filterEl.setAttribute("height", String(H));
+      this.filterEl.setAttribute("x", String(-m));
+      this.filterEl.setAttribute("y", String(-m));
+      this.filterEl.setAttribute("width", String(W + 2 * m));
+      this.filterEl.setAttribute("height", String(H + 2 * m));
+    } else {
+      this.filterEl.setAttribute("x", String(-m / W));
+      this.filterEl.setAttribute("y", String(-m / H));
+      this.filterEl.setAttribute("width", String(1 + (2 * m) / W));
+      this.filterEl.setAttribute("height", String(1 + (2 * m) / H));
     }
 
     const fx = String((left + bias) * sx);

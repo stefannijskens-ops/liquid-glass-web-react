@@ -173,3 +173,15 @@ npm run build  # esm + cjs + d.ts to dist/
 ## License
 
 [MIT](./LICENSE)
+
+---
+
+## PFU-fork (stefannijskens-ops)
+
+Fork voor Project Follow Up. Verschillen met het origineel:
+
+- optie **`margin`** (px, standaard 0): het filtergebied mag zoveel buiten het element tekenen, zodat een `box-shadow`
+  niet afgeknipt wordt (buiten de lens blijft alles het origineel);
+- **`dist/` staat in de repository**, zodat `npm install github:stefannijskens-ops/liquid-glass-web-react#<commit>` zonder bouwstap werkt.
+
+Licentie: MIT, zoals het origineel (Pallav Agarwal).
